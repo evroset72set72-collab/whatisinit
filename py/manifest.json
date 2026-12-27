@@ -18,5 +18,8 @@
   "data/ingredients.json",
   "data/products_demo.json",
   "pydantic.py"
- ]
+ ],
+ "rename": {
+  "app/__init__.py": "app/pkg_init.py"
+ }
 }

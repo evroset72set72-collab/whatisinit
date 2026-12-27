@@ -8,7 +8,7 @@ const ready = (async () => {
   const manifest = await (await fetch("py/manifest.json")).json();
   const dirs = new Set();
   for (const f of manifest.files) {
-    const res = await fetch("py/" + f);
+    const res = await fetch("py/" + ((manifest.rename || {})[f] || f));
     if (!res.ok) throw new Error("Не удалось загрузить " + f);
     const path = "/work/" + f;
     const dir = path.slice(0, path.lastIndexOf("/"));
