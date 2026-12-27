@@ -20,9 +20,6 @@ const AVOID_RU = {
   sulfates: "без сульфатов", parabens: "без парабенов", silicones: "без силиконов",
   mineral_oils: "без минеральных масел", formaldehyde_releasers: "без формальдегидов",
 };
-const EXAMPLE =
-  "Состав: Aqua, Glycerin, Cocos Nucifera Oil, Cetearyl Alcohol, Niacinamide, Parfum, Limonene, " +
-  "Linalool, Phenoxyethanol, Panthenol, Alcohol Denat., Tocopherol, Methylisothiazolinone.";
 const STORAGE_KEY = "inci-profile-v1";
 
 /* ---------- элементы ---------- */
@@ -30,7 +27,7 @@ const STORAGE_KEY = "inci-profile-v1";
 const $ = (id) => document.getElementById(id);
 const el = {
   form: $("form"), text: $("text"), submit: $("submitBtn"), photoBtn: $("photoBtn"), photoInput: $("photoInput"),
-  example: $("exampleBtn"), error: $("error"), result: $("result"), category: $("category"),
+  error: $("error"), result: $("result"), category: $("category"),
   sensitive: $("sensitive"), acne: $("acne"), pregnant: $("pregnant"),
   allergenInput: $("allergenInput"), addAllergen: $("addAllergen"), allergenTags: $("allergenTags"),
   profileBox: $("profileBox"), profileSummary: $("profileSummary"), privacy: $("privacyNote"),
@@ -282,14 +279,6 @@ function renderResult(r) {
     parts.push(h("ul", { class: "notes" }, r.notes.map((n) => h("li", { text: n }))));
   }
 
-  if (r.alternatives.length) {
-    parts.push(h("h3", { text: "Что можно посмотреть вместо этого" }));
-    parts.push(h("ul", { class: "alts" }, r.alternatives.map((a) =>
-      h("li", {}, h("strong", { text: a.name }), h("span", { text: a.note })))));
-    parts.push(h("p", { class: "hint", text: "Это примеры из демонстрационного каталога, а не реальные товары." }));
-  }
-
-  parts.push(buildFeedback(r));
   parts.push(h("p", { class: "disclaimer", text: r.disclaimer }));
 
   el.result.replaceChildren(...parts);
@@ -421,7 +410,6 @@ el.photoInput.addEventListener("change", () => {
   if (f.size > 8 * 1024 * 1024) { showError("Файл больше 8 МБ. Сожмите фото или сделайте снимок поменьше."); return; }
   analyzeImage(f);
 });
-el.example.addEventListener("click", () => { el.text.value = EXAMPLE; el.text.focus(); showError(""); });
 el.addAllergen.addEventListener("click", addAllergen);
 el.allergenInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") { e.preventDefault(); addAllergen(); }
