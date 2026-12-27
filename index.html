@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что в составе? Проверка состава косметики</title>
+  <meta name="description" content="Вставьте состав косметики или загрузите фото этикетки — сервис отметит компоненты, которые не подходят вашей коже.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Что в составе?</h1>
+    <p class="lead">Вставьте состав с упаковки или загрузите фото этикетки. Мы отметим то, что не подходит именно вашей коже.</p>
+    <p class="sample" aria-hidden="true">
+      Aqua, Glycerin, <mark class="m-low">Phenoxyethanol</mark>, <mark class="m-med">Parfum</mark>, Niacinamide, <mark class="m-high">Methylisothiazolinone</mark>, Panthenol
+    </p>
+  </header>
+
+  <main class="layout">
+    <aside class="profile" aria-label="Профиль кожи">
+      <details id="profileBox" open>
+        <summary>
+          <span class="profile-title">Моя кожа</span>
+          <span class="profile-summary" id="profileSummary"></span>
+        </summary>
+
+        <fieldset>
+          <legend>Тип кожи</legend>
+          <div class="chips" id="skinType">
+            <label class="chip"><input type="radio" name="skin" value="normal" checked><span>нормальная</span></label>
+            <label class="chip"><input type="radio" name="skin" value="dry"><span>сухая</span></label>
+            <label class="chip"><input type="radio" name="skin" value="oily"><span>жирная</span></label>
+            <label class="chip"><input type="radio" name="skin" value="combination"><span>комбинированная</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Особенности</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="sensitive"><span>чувствительная</span></label>
+            <label class="chip"><input type="checkbox" id="acne"><span>склонна к высыпаниям</span></label>
+            <label class="chip"><input type="checkbox" id="pregnant"><span>беременность или кормление</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Не хочу в составе</legend>
+          <div class="chips" id="avoidChips">
+            <label class="chip"><input type="checkbox" value="fragrance"><span>отдушки</span></label>
+            <label class="chip"><input type="checkbox" value="essential_oils"><span>эфирные масла</span></label>
+            <label class="chip"><input type="checkbox" value="drying_alcohol"><span>сушащий спирт</span></label>
+            <label class="chip"><input type="checkbox" value="sulfates"><span>сульфаты</span></label>
+            <label class="chip"><input type="checkbox" value="parabens"><span>парабены</span></label>
+            <label class="chip"><input type="checkbox" value="silicones"><span>силиконы</span></label>
+            <label class="chip"><input type="checkbox" value="mineral_oils"><span>минеральные масла</span></label>
+            <label class="chip"><input type="checkbox" value="formaldehyde_releasers"><span>консерванты-формальдегиды</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><label for="allergenInput">Мои аллергены</label></legend>
+          <div class="tag-input">
+            <input id="allergenInput" type="text" maxlength="60" autocomplete="off"
+                   placeholder="Например: кокос, орехи, линалоол" aria-describedby="allergenHint">
+            <button type="button" class="btn-quiet" id="addAllergen">Добавить</button>
+          </div>
+          <p class="hint" id="allergenHint">Нажмите Enter или «Добавить». Можно вводить группы (орехи, цитрусовые) и названия веществ.</p>
+          <ul class="tags" id="allergenTags" aria-label="Добавленные аллергены"></ul>
+        </fieldset>
+
+        <p class="hint" id="privacyNote">Профиль сохраняется только в этом браузере.</p>
+      </details>
+    </aside>
+
+    <section class="work" aria-label="Проверка состава">
+      <form id="form" novalidate>
+        <label class="field-label" for="text">Состав</label>
+        <textarea id="text" rows="6" maxlength="20000" spellcheck="false"
+                  placeholder="Aqua, Glycerin, Niacinamide, Parfum…"></textarea>
+
+        <div class="row">
+          <fieldset class="inline">
+            <legend>Как используется средство</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="ptype" value="leave_on"><span>остаётся на коже</span></label>
+              <label class="chip"><input type="radio" name="ptype" value="rinse_off"><span>смывается</span></label>
+              <label class="chip"><input type="radio" name="ptype" value="unknown" checked><span>не знаю</span></label>
+            </div>
+          </fieldset>
+          <div class="select-wrap">
+            <label for="category">Тип средства</label>
+            <select id="category">
+              <option value="">любое</option>
+              <option value="cream">крем</option>
+              <option value="serum">сыворотка</option>
+              <option value="toner">тоник</option>
+              <option value="cleanser">умывание</option>
+              <option value="sunscreen">солнцезащитное</option>
+              <option value="shampoo">шампунь</option>
+              <option value="other">другое</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="submitBtn">Проверить состав</button>
+          <button type="button" class="btn-secondary" id="photoBtn">Загрузить фото</button>
+          <button type="button" class="btn-link" id="exampleBtn">Вставить пример</button>
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+
+      <div id="result" aria-live="polite" aria-busy="false"></div>
+
+      <section class="ask" aria-label="Вопрос по справочнику">
+        <h2>Спросить про ингредиент</h2>
+        <form id="askForm" novalidate>
+          <label class="field-label" for="askInput">Например: «что такое ниацинамид» или «чем плохи парабены»</label>
+          <div class="tag-input">
+            <input id="askInput" type="text" maxlength="300" autocomplete="off">
+            <button type="submit" class="btn-secondary" id="askBtn">Найти ответ</button>
+          </div>
+        </form>
+        <div id="askResult" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Справочная информация, не медицинская рекомендация. Проект учебный: база содержит около 145 ингредиентов, каталог альтернатив демонстрационный.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="static-backend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+ "files": [
+  "app/__init__.py",
+  "app/normalize.py",
+  "app/parsing.py",
+  "app/knowledge.py",
+  "app/matching.py",
+  "app/rules.py",
+  "app/risk.py",
+  "app/core.py",
+  "app/config.py",
+  "app/schemas.py",
+  "app/alternatives.py",
+  "app/llm.py",
+  "app/rag.py",
+  "app/pipeline.py",
+  "app/static_api.py",
+  "data/ingredients.json",
+  "data/products_demo.json",
+  "pydantic.py"
+ ]
+}
